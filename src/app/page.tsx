@@ -7,6 +7,8 @@ import Projects from "@/Components/Projects";
 import Skills from "@/Components/Skills";
 import Footer from "@/Components/Footer";
 import SocialBar from "@/Components/SocialBar";
+import PointerDepth from "@/Components/PointerDepth";
+import WaveBackground from "@/Components/WaveBackground";
 
 export default function Home() {
   const { isDark } = useTheme();
@@ -19,12 +21,15 @@ export default function Home() {
   fixed inset-0 -z-10 w-full mobile-viewport-fix
   ${isDark ? "bg-black" : "bg-white"}
 `}
-      />
+      >
+        <WaveBackground isDark={isDark} />
+      </div>
       <div
         className={`relative flex-1 font-caprasimo p-4 md:p-8 max-w-4xl mx-auto w-full pb-24 ${
           isDark ? "text-white" : "text-black"
         }`}
       >
+        <PointerDepth />
         <Hero />
 
         <About />

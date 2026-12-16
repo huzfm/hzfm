@@ -20,7 +20,7 @@ export default function SocialBar() {
         <div className="flex items-center gap-1.5">
           <a
             href={`mailto:${contactData.email}`}
-            className={`group relative p-2 rounded-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1 ${
+            className={`group relative p-2 rounded-xl icon-3d ${
               isDark
                 ? "bg-gray-800/50 hover:bg-gray-700/50"
                 : "bg-gray-100/50 hover:bg-gray-200/50"
@@ -40,7 +40,7 @@ export default function SocialBar() {
             href={contactData.github}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group relative p-2 rounded-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1 ${
+            className={`group relative p-2 rounded-xl icon-3d ${
               isDark
                 ? "bg-gray-800/50 hover:bg-gray-700/50"
                 : "bg-gray-100/50 hover:bg-gray-200/50"
@@ -60,7 +60,7 @@ export default function SocialBar() {
             href={contactData.twitter}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group relative p-2 rounded-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1 ${
+            className={`group relative p-2 rounded-xl icon-3d ${
               isDark
                 ? "bg-gray-800/50 hover:bg-gray-700/50"
                 : "bg-gray-100/50 hover:bg-gray-200/50"
@@ -80,7 +80,7 @@ export default function SocialBar() {
             href={contactData.LinkedIn}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group relative p-2 rounded-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1 ${
+            className={`group relative p-2 rounded-xl icon-3d ${
               isDark
                 ? "bg-gray-800/50 hover:bg-gray-700/50"
                 : "bg-gray-100/50 hover:bg-gray-200/50"

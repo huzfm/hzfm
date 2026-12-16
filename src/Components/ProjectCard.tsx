@@ -4,6 +4,7 @@ import { ExternalLink, Github, Sparkles } from "lucide-react";
 import { getTechLogo } from "@/Data/skills";
 import { useTheme } from "@/contexts/ThemeContext";
 import type { Project } from "@/Data/project";
+import Tilt from "@/Components/Tilt";
 
 export default function ProjectCard({
   name,
@@ -21,10 +22,10 @@ export default function ProjectCard({
   }`;
 
   return (
+    <Tilt max={9} glare className="card-3d rounded-md">
     <div
       className={`
         group relative pb-4 transition-all duration-300 border-b
-        hover:scale-[1.01] hover:-translate-y-1
         ${
           isDark
             ? "border-gray-800 hover:border-gray-600"
@@ -33,9 +34,9 @@ export default function ProjectCard({
       `}
     >
       {image && (
-        <a href={live} target="_blank" rel="noopener noreferrer">
+        <a href={live} target="_blank" rel="noopener noreferrer" className="card-shot block mb-3">
           <div
-            className={`relative mb-3 aspect-video overflow-hidden rounded-md border ${
+            className={`relative aspect-video overflow-hidden rounded-md border ${
               isDark ? "border-gray-800" : "border-gray-200"
             }`}
           >
@@ -146,5 +147,6 @@ export default function ProjectCard({
         })}
       </div>
     </div>
+    </Tilt>
   );
 }

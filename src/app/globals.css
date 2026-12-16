@@ -144,3 +144,145 @@ body {
   background: transparent;
   overflow-x: hidden;
 }
+
+/* ---------- Subtle 3D micro-interactions ---------- */
+
+/* Tilt toward the cursor (see Tilt.tsx); eases back on leave */
+.tilt {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+/* Coin: avatar flip and theme toggle */
+.coin {
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.coin-face {
+  backface-visibility: hidden;
+}
+.coin-back {
+  transform: rotateY(180deg);
+}
+
+/* Social icons: lift and lean back, press in on click */
+.icon-3d {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease-out,
+    background-color 0.25s;
+}
+.icon-3d:hover {
+  transform: perspective(160px) translateY(-3px) rotateX(16deg);
+  box-shadow: 0 6px 10px -4px rgba(139, 92, 246, 0.5);
+}
+.icon-3d:active {
+  transform: perspective(160px) translateY(1px) scale(0.92);
+  box-shadow: none;
+  transition-duration: 0.08s;
+}
+
+/* Skill chips as keycaps: a visible edge that you press down into */
+.keycap {
+  box-shadow: 0 3px 0 var(--key-edge, #111);
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out;
+}
+.keycap:hover {
+  transform: perspective(300px) translateY(-1px) rotateX(10deg);
+  box-shadow: 0 4px 0 var(--key-edge, #111);
+}
+.keycap:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--key-edge, #111);
+  transition-duration: 0.05s;
+}
+
+/* Experience timeline dot flips and glows when its row is hovered */
+.timeline-dot {
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1),
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.group:hover > .timeline-dot {
+  transform: perspective(80px) rotateY(180deg) scale(1.35);
+  background-color: #8b5cf6;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  .coin,
+  .icon-3d,
+  .keycap,
+  .timeline-dot {
+    transition: none;
+  }
+  .icon-3d:hover,
+  .keycap:hover,
+  .group:hover > .timeline-dot {
+    transform: none;
+  }
+}
+
+/* ---------- 3D depth driven by the mouse (see PointerDepth.tsx) ---------- */
+:root {
+  --mx: 0;
+  --my: 0;
+}
+
+/* Headings are extruded: violet layers behind the text shift with the
+   mouse, as if a light moves around them. */
+h1.font-dotz,
+h2.font-dotz {
+  --d: 1.1px;
+  text-shadow:
+    calc(var(--mx) * -1 * var(--d)) calc(var(--my) * -1 * var(--d) + 1px) 0 rgba(139, 92, 246, 0.9),
+    calc(var(--mx) * -2 * var(--d)) calc(var(--my) * -2 * var(--d) + 2px) 0 rgba(139, 92, 246, 0.7),
+    calc(var(--mx) * -3 * var(--d)) calc(var(--my) * -3 * var(--d) + 3px) 0 rgba(124, 58, 237, 0.5),
+    calc(var(--mx) * -4 * var(--d)) calc(var(--my) * -4 * var(--d) + 4px) 0 rgba(109, 40, 217, 0.32),
+    calc(var(--mx) * -5 * var(--d)) calc(var(--my) * -5 * var(--d) + 5px) 0 rgba(91, 33, 182, 0.18);
+}
+h1.font-dotz {
+  --d: 0.6px;
+}
+
+/* Hero leans toward the cursor; avatar sits closest, name just behind it */
+.hero-3d {
+  transform: perspective(900px) rotateX(calc(var(--my) * -6deg)) rotateY(calc(var(--mx) * 5deg));
+  transform-style: preserve-3d;
+}
+.hero-3d .depth-1 {
+  transform: translateZ(20px);
+}
+.hero-3d .depth-2 {
+  transform: translateZ(45px);
+  transform-style: preserve-3d;
+}
+
+/* Project card: the screenshot floats above the card while it tilts */
+.card-3d {
+  transform-style: preserve-3d;
+}
+.card-3d .card-shot {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card-3d:hover .card-shot {
+  transform: translateZ(30px);
+}
+/* Pass 3D through the wrapper divs, or translateZ above gets flattened */
+.hero-3d > div,
+.hero-3d > div > div,
+.card-3d > div {
+  transform-style: preserve-3d;
+}
+
+/* Theme switch: the new theme is revealed by a growing circle (ThemeToggle.tsx),
+   so turn off the default cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

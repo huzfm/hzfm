@@ -29,10 +29,10 @@ export default function Skills() {
               {group.skills.map((skill) => (
                 <span
                   key={skill.name}
-                  className={`inline-flex items-center gap-2 px-3 py-1 rounded text-sm border transition-transform duration-300 hover:scale-110 ${
+                  className={`keycap inline-flex items-center gap-2 px-3 py-1 rounded text-sm border select-none ${
                     isDark
-                      ? "bg-gray-800 text-gray-300 border-gray-700"
-                      : "bg-gray-100 text-gray-900 border-gray-300"
+                      ? "bg-gray-800 text-gray-300 border-gray-700 [--key-edge:#4b5563]"
+                      : "bg-gray-100 text-gray-900 border-gray-300 [--key-edge:#cbd5e1]"
                   }`}
                 >
                   <Image

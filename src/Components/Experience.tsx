@@ -19,12 +19,12 @@ export default function Experience() {
         {experience.map((item) => (
           <li
             key={`${item.company}-${item.role}`}
-            className={`relative pl-5 border-l ${
+            className={`group relative pl-5 border-l ${
               isDark ? "border-gray-800" : "border-gray-300"
             }`}
           >
             <span
-              className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ${
+              className={`timeline-dot absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ${
                 isDark ? "bg-gray-500" : "bg-gray-400"
               }`}
             />

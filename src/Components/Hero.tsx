@@ -3,23 +3,34 @@ import Image from "next/image";
 import { personalData } from "@/Data/personalInfo";
 import { useTheme } from "@/contexts/ThemeContext";
 import OnlineStatus from "@/Components/Animating-Text";
+import Tilt from "@/Components/Tilt";
+import { useState } from "react";
 
 
 export default function Hero() {
   const { isDark } = useTheme();
+  const [flips, setFlips] = useState(0);
 
   return (
-    <header className="mb-8 sm:mb-12 font-caprasimo pt-6 sm:pt-8">
+    <header className="hero-3d mb-8 sm:mb-12 font-caprasimo pt-6 sm:pt-8">
 
       <div className="flex items-start justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
         <div className="flex items-center gap-3 sm:gap-5">
 
-          <div className="relative flex-shrink-0">
+          <div className="depth-2 relative flex-shrink-0">
             <div
               className={`absolute inset-0 rounded-full blur-md opacity-40 ${
                 isDark ? "bg-violet-500" : "bg-violet-400"
               }`}
             />
+            <Tilt max={22} lift={1.06} className="rounded-full">
+            <button
+              type="button"
+              onClick={() => setFlips((n) => n + 1)}
+              aria-label="Flip avatar"
+              className="coin block rounded-full"
+              style={{ transform: `rotateY(${flips * 360}deg)` }}
+            >
             <Image
               src={personalData.ProfilePicture}
               alt={personalData.Name}
@@ -29,10 +40,12 @@ export default function Hero() {
                 isDark ? "border-black" : "border-black"
               }`}
             />
+            </button>
+            </Tilt>
           </div>
 
           {/* Name + alias + status */}
-          <div className="flex flex-col gap-0.5 sm:gap-1">
+          <div className="depth-1 flex flex-col gap-0.5 sm:gap-1">
             <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
               <h1 className="text-base sm:text-xl font-bold tracking-tight font-dotz">
                 {personalData.Name}
