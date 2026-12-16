@@ -49,6 +49,15 @@ export const projects: Project[] = [
     tag: "personal",
   },
   {
+    id: "11",
+    name: "Blockly",
+    description:
+      "A plot feasibility tool for Bengaluru and Bangkok. Draw a plot on the map and see what you can build on it: zoning rules, FAR checks, buildable envelope and concept massing in 3D.",
+    live: "https://blockly.huzfm.tech/",
+    sourceCode: "https://github.com/huzfm/Blockly",
+    tag: "personal",
+  },
+  {
     id: "6",
     name: "Azees Travel CRM",
     description:
