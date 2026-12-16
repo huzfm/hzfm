@@ -8,7 +8,6 @@ import { useEffect, useRef } from "react";
 //  - the floor flows toward you as you scroll
 // Plain 2D canvas with hand-rolled perspective: no WebGL, no dependencies.
 
-const STEP = 0.5; // spacing between dots, world units
 const HALF_W = 22; // plane extends ±HALF_W on x
 const NEAR = 1.2;
 const DEPTH = 30; // how far the plane runs toward the horizon
@@ -34,7 +33,12 @@ export default function WaveBackground({ isDark }: { isDark: boolean }) {
     const ripples: { x: number; gz: number; born: number }[] = [];
     let w = 0;
     let h = 0;
-    let scrollZ = 0;
+    let scrollZ = 0; // eased, so fast or momentum scrolling never makes the floor jump
+    let scrollTarget = 0;
+    // Phones: fewer dots (keeps it at full frame rate) and a gentler scroll flow.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    let STEP = 0.5; // spacing between dots, world units
+    const SCROLL_FLOW = touch ? 0.0025 : 0.006;
     let raf = 0;
     let t = 0;
     let last = performance.now();
@@ -73,8 +77,9 @@ export default function WaveBackground({ isDark }: { isDark: boolean }) {
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, touch ? 1 : 1.5);
       w = window.innerWidth;
+      STEP = w < 768 ? 0.8 : 0.5;
       h = window.innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -82,7 +87,9 @@ export default function WaveBackground({ isDark }: { isDark: boolean }) {
       if (still) draw();
     };
 
+    // Mouse only: a finger dragging to scroll shouldn't swing the camera around.
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
       mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
       mouse.sx = e.clientX;
@@ -92,6 +99,7 @@ export default function WaveBackground({ isDark }: { isDark: boolean }) {
     const onLeave = () => (mouse.in = false);
 
     const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       const g = unproject(e.clientX, e.clientY);
       if (!g) return;
       ripples.push({ ...g, born: t });
@@ -101,8 +109,11 @@ export default function WaveBackground({ isDark }: { isDark: boolean }) {
     // <body> is this site's scroll container, so read whichever is scrolling.
     const onScroll = () => {
       const y = document.body.scrollTop || document.documentElement.scrollTop;
-      scrollZ = y * 0.006;
-      if (still) draw();
+      scrollTarget = y * SCROLL_FLOW;
+      if (still) {
+        scrollZ = scrollTarget;
+        draw();
+      }
     };
 
     const height = (x: number, gz: number) => {
@@ -170,6 +181,8 @@ export default function WaveBackground({ isDark }: { isDark: boolean }) {
       t += dt;
       mouse.x += (mouse.tx - mouse.x) * 0.05;
       mouse.y += (mouse.ty - mouse.y) * 0.05;
+      // Frame-rate independent easing toward the scroll position.
+      scrollZ += (scrollTarget - scrollZ) * (1 - Math.exp(-dt * 3));
 
       setCamera();
       const g = mouse.in ? unproject(mouse.sx, mouse.sy) : null;
