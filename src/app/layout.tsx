@@ -12,29 +12,43 @@ const doto = Doto({
   variable: "--font-dotz-bold",
 });
 
+const SITE_URL = "https://www.huzfm.tech";
+const TITLE = "Huzaif Mushtaq (huzfm) · Software Engineer";
+const DESCRIPTION =
+  "huzfm: software engineer at Claids and freelance full-stack developer. I build CRMs, developer tools and 3D web experiences with Next.js, Node.js and PostgreSQL.";
+
 export const metadata: Metadata = {
-  title: "huzfm",
-  description: "Personal Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: "%s · huzfm" },
+  description: DESCRIPTION,
+  applicationName: "huzfm",
+  authors: [{ name: "Huzaif Mushtaq", url: SITE_URL }],
+  creator: "huzfm",
+  keywords: [
+    "huzfm",
+    "Huzaif Mushtaq",
+    "software engineer",
+    "full-stack developer",
+    "Next.js developer",
+    "freelance developer",
+    "Kashmir",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Portfolio",
-    description: "Checkout my latest work, projects, and skills!",
-    url: "https://huzfm.vercel.app",
-    siteName: "Portfolio",
-    images: [
-      {
-        url: "https://huzfm.vercel.app/card.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Portfolio Preview",
-      },
-    ],
-    type: "website",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "huzfm",
+    locale: "en_US",
+    type: "profile",
+    username: "huzfm",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio",
-    description: "Checkout my latest work, projects, and skills!",
-    images: ["https://huzfm.vercel.app/card.jpg"],
+    title: TITLE,
+    description: DESCRIPTION,
+    site: "@huzfm",
+    creator: "@huzfm",
   },
 };
 

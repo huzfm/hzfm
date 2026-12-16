@@ -1,17 +1,16 @@
 "use client";
-import { projects } from "@/Data/project";
+import { projects, type Project } from "@/Data/project";
 import ProjectCard from "@/Components/ProjectCard";
 import { useTheme } from "@/contexts/ThemeContext";
 
 export default function Projects() {
   const { isDark } = useTheme();
 
-  const personal = [...projects]
-    .reverse()
-    .filter((project) => project.tag === "personal");
-  const freelance = [...projects]
-    .reverse()
-    .filter((project) => project.tag === "freelance");
+  // Newest first.
+  const byTag = (tag: Project["tag"]) =>
+    [...projects].reverse().filter((project) => project.tag === tag);
+  const personal = byTag("personal");
+  const freelance = byTag("freelance");
 
   const columns = [
     { title: "Personal", items: personal },
@@ -43,14 +42,7 @@ export default function Projects() {
             </h3>
             <div className="grid gap-6 mb-10 md:mb-0">
               {column.items.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  id={project.id}
-                  name={project.name}
-                  description={project.description}
-                  live={project.live}
-                  sourceCode={project.sourceCode}
-                />
+                <ProjectCard key={project.id} {...project} />
               ))}
             </div>
           </div>

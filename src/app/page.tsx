@@ -2,6 +2,7 @@
 import { useTheme } from "@/contexts/ThemeContext";
 import Hero from "@/Components/Hero";
 import About from "@/Components/About";
+import Experience from "@/Components/Experience";
 import Projects from "@/Components/Projects";
 import Skills from "@/Components/Skills";
 import Footer from "@/Components/Footer";
@@ -27,6 +28,8 @@ export default function Home() {
         <Hero />
 
         <About />
+
+        <Experience />
 
         <Projects />
 
